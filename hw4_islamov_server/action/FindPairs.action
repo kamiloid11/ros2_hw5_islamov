@@ -1,0 +1,6 @@
+int64[] input_numbers
+---
+int64[] pairs
+---
+int64 first_num
+int64 second_num

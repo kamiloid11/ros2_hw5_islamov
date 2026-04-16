@@ -17,9 +17,9 @@ rosidl_generate_interfaces(${PROJECT_NAME}
 
 add_executable(pairs_action_server src/pairs_action_server.cpp)
 
-ament_target_dependencies(pairs_action_server 
-  rclcpp 
-  rclcpp_action 
+ament_target_dependencies(pairs_action_server
+  rclcpp
+  rclcpp_action
   rosidl_default_runtime
 )
 
@@ -36,6 +36,9 @@ if(BUILD_TESTING)
   set(ament_cmake_copyright_FOUND TRUE)
   set(ament_cmake_cpplint_FOUND TRUE)
   ament_lint_auto_find_test_dependencies()
+
+  find_package(ament_cmake_pytest REQUIRED)
+  ament_add_pytest_test(test_pairs_logic test/test_pairs_logic.py)
 endif()
 
 ament_package()
